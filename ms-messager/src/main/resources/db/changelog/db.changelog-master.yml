@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/migrations/001-create-users-table.yml
+  - include:
+      file: db/changelog/migrations/002-create-channels-table.yml
+  - include:
+      file: db/changelog/migrations/003-create-campaings-table.yml
+  - include:
+      file: db/changelog/migrations/004-create-messages-table.yml

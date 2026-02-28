@@ -1,0 +1,40 @@
+databaseChangeLog:
+  - changeSet:
+      id: 2
+      author: ronaldo
+      changes:
+        - createTable:
+            tableName: channels
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_channel_user
+                    referencedTableName: users
+                    referencedColumnNames: id
+              - column:
+                  name: identifier
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: type
+                  type: VARCHAR(20) # WHATSAPP, EMAIL, SMS
+                  constraints:
+                    nullable: false
+              - column:
+                  name: settings
+                  type: TEXT # Aqui salvaremos o JSON com as credenciais (Token, API Key)
+              - column:
+                  name: active
+                  type: BOOLEAN
+                  defaultValueBoolean: true

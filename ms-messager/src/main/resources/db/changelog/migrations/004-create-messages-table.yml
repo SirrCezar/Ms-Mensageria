@@ -1,0 +1,73 @@
+databaseChangeLog:
+  - changeSet:
+      id: 4
+      author: ronaldo
+      changes:
+        - createTable:
+            tableName: messages
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_message_user
+                    referencedTableName: users
+                    referencedColumnNames: id
+              - column:
+                  name: campaign_id
+                  type: BIGINT
+                  constraints:
+                    foreignKeyName: fk_message_campaign
+                    referencedTableName: campaigns
+                    referencedColumnNames: id
+              - column:
+                  name: channel_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_message_channel
+                    referencedTableName: channels
+                    referencedColumnNames: id
+              - column:
+                  name: recipient
+                  type: VARCHAR(150)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: content_original
+                  type: TEXT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: content_ai_refined
+                  type: TEXT
+              - column:
+                  name: status
+                  type: VARCHAR(30)
+                  defaultValue: 'SCHEDULED'
+                  constraints:
+                    nullable: false
+              - column:
+                  name: observation
+                  type: TEXT
+              - column:
+                  name: delivery_details
+                  type: JSON
+              - column:
+                  name: scheduled_at
+                  type: TIMESTAMP
+              - column:
+                  name: sent_at
+                  type: TIMESTAMP
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
